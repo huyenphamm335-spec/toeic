@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c5cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TOEIC Hero">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>TOEIC Hero – Học từ vựng</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🦉 TOEIC Hero</div>
+  <div class="chips">
+    <span class="chip" title="Chuỗi ngày học liên tiếp">🔥 <b id="streakNum">0</b></span>
+    <span class="chip" title="Xu">🪙 <b id="coins">0</b></span>
+    <span class="chip lv">Lv <b id="lvl">1</b><i class="xp"><u id="xpFill"></u></i></span>
+  </div>
+</header>
+<nav class="tabs">
+  <button data-view="home" class="on">🏠 Học</button>
+  <button data-view="words">📚 Từ vựng</button>
+  <button data-view="awards">🏅 Thành tích</button>
+</nav>
+
+<main>
+  <!-- TRANG HỌC -->
+  <section id="v-home" class="view">
+    <div class="card filters">
+      <label>Nhóm từ
+        <select id="scope"></select>
+      </label>
+      <label>Số câu
+        <select id="count"></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="strip" checked> Không cần gõ dấu tiếng Việt</label>
+    </div>
+    <h2>Chọn kiểu học</h2>
+    <div id="modes" class="modes"></div>
+    <div class="card tips">
+      <h3>Lộ trình học TOEIC hiệu quả</h3>
+      <ol>
+        <li>Mỗi ngày 10–15 từ mới, học đều hơn học dồn.</li>
+        <li>Học theo thứ tự: Flashcard → Trắc nghiệm → Gõ nghĩa → Gõ từ Anh.</li>
+        <li>Luyện Nghe &amp; gõ để quen phát âm, giúp ích cho Part 1–4.</li>
+        <li>Cuối tuần chọn nhóm "Từ hay sai" để ôn lại chỗ yếu.</li>
+        <li>Giữ chuỗi ngày học: 5 phút mỗi ngày tốt hơn 2 giờ một lần.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TRANG TỪ VỰNG -->
+  <section id="v-words" class="view hidden">
+    <div class="card">
+      <h2>Thêm từ mới</h2>
+      <form id="addForm" class="addform">
+        <input id="wEn" placeholder="Từ tiếng Anh" required>
+        <select id="wPos"></select>
+        <input id="wVi" placeholder="Nghĩa tiếng Việt (nhiều nghĩa: cách nhau bằng /)" required>
+        <label>Thêm vào ngày <input type="date" id="wDay"></label>
+        <button type="submit">＋ Thêm</button>
+      </form>
+      <details>
+        <summary>Thêm nhiều từ cùng lúc</summary>
+        <textarea id="bulk" rows="4" placeholder="Mỗi dòng một từ, dạng:&#10;từ | loại từ | nghĩa1/nghĩa2&#10;vd: negotiate | v | đàm phán/thương lượng"></textarea>
+        <button type="button" id="bulkBtn" class="ghost">Thêm tất cả</button>
+      </details>
+    </div>
+    <div class="card">
+      <input id="search" placeholder="🔍 Tìm từ...">
+      <div id="wlist"></div>
+    </div>
+    <div class="card">
+      <details>
+        <summary>💾 Sao lưu / chuyển dữ liệu sang thiết bị khác</summary>
+        <p class="hint">Dữ liệu được lưu riêng trên từng thiết bị. Bấm "Xuất", gửi mã qua Zalo/Messenger sang thiết bị kia, dán vào ô này rồi bấm "Nhập".</p>
+        <textarea id="bk" rows="4" placeholder="Mã dữ liệu"></textarea>
+        <div class="row"><button type="button" id="bkOut">Xuất &amp; sao chép</button><button type="button" id="bkIn" class="ghost">Nhập (thay dữ liệu hiện tại)</button></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- TRANG THÀNH TÍCH -->
+  <section id="v-awards" class="view hidden"></section>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <section id="v-quiz" class="view hidden">
+    <div class="qhead">
+      <button class="ghost" data-a="home">✕ Thoát</button>
+      <span id="qprog"></span><span id="combo" class="combo"></span>
+    </div>
+    <div class="bar"><i id="qbar"></i></div>
+    <div id="quizBody" class="card"></div>
+  </section>
+
+  <!-- KẾT QUẢ -->
+  <section id="v-result" class="view hidden"></section>
+</main>
+
+<div id="fx"></div>
+<div id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/rewards.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/words.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
